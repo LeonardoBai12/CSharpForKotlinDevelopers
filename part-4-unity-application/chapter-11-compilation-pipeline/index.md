@@ -18,7 +18,7 @@ As covered in [C# Foundations](../../../part-1-language-data-structures/chapter-
 
 **Mono** is an independent, open-source implementation of the .NET runtime that predates Unity's adoption of it, and it's the backend closest in spirit to how the JVM/ART runs Kotlin bytecode: it JIT-compiles CIL to native machine code **as the game runs**, the same "compile the hot paths just before you need them" strategy ART itself uses. Mono is fast to build (no C++ intermediate step) and is available on most desktop targets and some mobile configurations, but it pays a real cost in startup time and peak runtime performance compared to the alternative below — a gap that widens as a project's codebase grows.
 
-## IL2CPP — the AOT Backend, No Android Equivalent
+## IL2CPP — the AOT Backend
 
 **IL2CPP** ("Intermediate Language To C++") is where Unity's pipeline genuinely diverges from anything in the Android/Kotlin world: it takes your CIL and **transpiles it to C++ source code**, which a native platform compiler (Clang, MSVC, or similar) then compiles ahead-of-time into a real native binary — no bytecode shipped, no JIT step at runtime at all.
 

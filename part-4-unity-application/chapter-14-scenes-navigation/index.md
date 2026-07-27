@@ -46,7 +46,7 @@ public async Task LoadGameplaySceneAsync()
 
 Loading asynchronously — via `SceneManager.LoadSceneAsync`, `await`-ed exactly as covered in [Part III](../../../part-3-async-csharp/chapter-10-async-await/) — is the idiomatic default for anything beyond trivial scenes, for the same reason async I/O is idiomatic on Android: a large scene load can take real time, and blocking the main thread for it freezes the frame entirely.
 
-## Addressables — Asset Management With No Direct Android Equivalent
+## Addressables — Referencing and Loading Assets by Address
 
 **Addressables** is Unity's system for referencing and loading assets (prefabs, scenes, textures, and more) by a string "address" or key, rather than by a hard, baked-in project reference — and it's the piece of this chapter with the least direct Android parallel, because it solves a problem specific to how game builds are packaged: letting you decide, independently of code, which assets ship in the base build versus which are fetched on demand (from local disk or a remote CDN) at runtime.
 

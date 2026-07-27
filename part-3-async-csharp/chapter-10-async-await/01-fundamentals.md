@@ -120,7 +120,7 @@ public async Task<User> LoadUserAsync(string id)
 | Underlying mechanism at a suspend point | Returns `COROUTINE_SUSPENDED`, thread released | Registers a continuation callback on the `Task`, thread released |
 | Does each suspension allocate? | Yes — a small `Continuation` object | Usually yes — though the runtime aggressively optimizes common cases |
 
-## async void — the one genuinely dangerous form, no Kotlin equivalent
+## async void — the One Genuinely Dangerous Form
 
 C# allows a third async return shape beyond `Task`/`Task<T>`: **`async void`**. It exists for exactly one legitimate purpose — event handlers, which must return `void` to match a delegate signature UI frameworks expect — and it should never be used anywhere else. An `async void` method's exceptions **cannot be caught by the caller** (there's no `Task` to `await` and observe a fault on); an unhandled exception inside one crashes the process instead of propagating to a `catch` block the way every other exception does. Kotlin has no equivalent trap: every coroutine builder (`launch`, `async`) returns a real `Job`/`Deferred` you can hold onto, so there's no "fire into the void with no way to observe failure" shape built into the language the way `async void` is in C#.
 

@@ -118,7 +118,7 @@ try {
 >
 > If asked to contrast the two models directly: Kotlin's `CancellationException` re-throw rule exists because coroutines use that specific exception type as part of how a parent `Job` propagates cancellation to its children — swallowing it silently breaks structured concurrency. C#'s cancellation model has no equivalent parent/child propagation baked into the exception itself; a `CancellationToken` is just a plain signal object, so catching and swallowing an `OperationCanceledException` has no hidden side effect on some ambient tree of related tasks. The trade-off: C# gives you a simpler exception story, in exchange for having no automatic structured-concurrency tree the way Kotlin's `CoroutineScope` hierarchy provides — see the callout below.
 
-## AggregateException — Task's Exception-Bundling Quirk, No Kotlin Equivalent
+## AggregateException — Task's Exception-Bundling Quirk
 
 When a `Task` faults, its exception is stored, not thrown immediately — and if you observe the fault through `.Result` or `.Wait()` (rather than `await`), it arrives wrapped in an **`AggregateException`**, since more than one exception could in principle have occurred (most visibly with `Task.WhenAll`, where multiple parallel tasks might each fault). `await`, notably, unwraps this for you automatically and re-throws just the first inner exception — which is precisely why idiomatic C# code that always uses `await` rarely has to deal with `AggregateException` directly at all.
 

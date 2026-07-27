@@ -29,7 +29,7 @@ By default, Unity runs the Boehm GC in **incremental mode**: rather than stoppin
 
 [The Compilation Pipeline](../../chapter-11-compilation-pipeline/) covered IL2CPP's build-time transpilation to C++; the internals-relevant detail here is what that buys you at runtime: no JIT compiler running alongside your game, no runtime code-generation capability at all on platforms that forbid it (iOS, consoles, WebGL), and — because of that missing JIT — reflection-heavy or `Emit`-based code (dynamically generating IL at runtime, a technique some serialization/DI libraries use) simply cannot work under IL2CPP the way it might under Mono or a desktop .NET runtime, regardless of stripping settings.
 
-## The Burst Compiler — an Opt-In AOT Path With No Kotlin/JVM Equivalent
+## The Burst Compiler — an Opt-In AOT Path to Native Speed
 
 **Burst** is a separate, opt-in compiler (not a scripting backend choice like Mono/IL2CPP, but a package you apply selectively to specific methods) that compiles a *restricted subset* of C# directly to highly optimized native machine code, using the industry-standard LLVM compiler infrastructure — the same backend technology used by Clang and Rust's compiler. Applied to the right kind of code (tight numerical loops with no managed allocations, no reference types, no exceptions), Burst-compiled code can run dramatically faster — real-world reports of over 100x speedups on suitable workloads are not unusual — than the same logic run as ordinary managed C#. There is no Kotlin/JVM equivalent whatsoever: neither Kotlin nor the JVM has an opt-in path to LLVM-grade native compilation for hand-picked hot methods.
 

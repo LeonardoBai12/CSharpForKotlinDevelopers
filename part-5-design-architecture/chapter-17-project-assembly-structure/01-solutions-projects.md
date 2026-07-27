@@ -48,7 +48,7 @@ dependencies {
 | `implementation(libs.retrofit)` | `<PackageReference Include="..." />` |
 | Colon-separated module path (`:core:network`) | No path concept — projects reference each other by relative file path |
 
-## .sln — the Container With No Direct Gradle Equivalent
+## .sln — the Workspace Container
 
 A **.sln** (solution) file is a level *above* the project — it's simply a list of `.csproj` files (and their build configurations) that belong together, opened as one workspace in an IDE. This is worth naming as a genuine structural difference: Gradle has no separate "solution" concept — a Gradle project's `settings.gradle.kts` (which lists included modules) plays a similar *listing* role, but Gradle module dependencies are declared **inside** each module's own build script, whereas a `.sln`'s primary job is closer to pure workspace bookkeeping — which projects to load together, not the dependency graph itself (that still lives in each `.csproj`'s own `ProjectReference` entries).
 

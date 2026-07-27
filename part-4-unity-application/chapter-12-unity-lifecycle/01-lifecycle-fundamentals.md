@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour
 >
 > If asked "why does Unity have both `Awake()` and `Start()` when Android gets by with one `onCreate()`," the precise answer is ordering guarantees across *multiple independent objects* in the same scene. Unity guarantees every active object's `Awake()` has run before *any* object's `Start()` runs — giving you a safe window (`Start()`) to reach across to another object that needed its own one-time setup first. Android's single-Activity, single-`onCreate()` model doesn't have this "many independently-initializing siblings" problem in the same way a scene full of GameObjects does.
 
-## Update vs FixedUpdate vs LateUpdate — the Frame-Driven Trio, No Android Equivalent
+## Update vs FixedUpdate vs LateUpdate — the Frame-Driven Trio
 
 - **`Update()`** runs once per rendered frame — input polling, most gameplay logic, anything that should track visually smooth motion.
 - **`FixedUpdate()`** runs on a fixed timestep (configurable, defaulting to 50 times per second), **independent of the actual frame rate** — physics calculations belong here specifically because physics needs a consistent, predictable time step to stay stable and deterministic, regardless of whether the game is currently rendering at 30fps or 144fps.

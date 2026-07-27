@@ -139,7 +139,7 @@ using var wrapper = new FileWrapper("data.txt");
 Console.WriteLine(wrapper.ReadAll());
 ```
 
-### DisposeAsync — cleanup for async resources, no Kotlin equivalent
+### DisposeAsync — Cleanup for Async Resources
 
 C# additionally has `IAsyncDisposable`/`DisposeAsync()` and an `await using` statement, for resources whose cleanup itself needs to be asynchronous (closing a network connection with a final async flush, for instance). Kotlin's coroutine world has no directly corresponding language-level construct — the closest Kotlin gets is manually calling a `suspend fun close()` inside a `try/finally` within a coroutine, without a dedicated `await using`-style keyword to guarantee and simplify it. This is covered further alongside Task/async fundamentals in [Part III — Asynchronous C#](../../../part-3-async-csharp/chapter-10-async-await/).
 
