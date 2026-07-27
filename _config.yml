@@ -1,0 +1,68 @@
+theme: just-the-docs
+
+# -------------------------
+# Site metadata
+# -------------------------
+title: "C# for Kotlin Devs"
+description: >-
+  A companion reference porting Kotlin/Android knowledge to C# and Unity —
+  language foundations, performance, concurrency, the Unity application
+  layer, architecture, testing, and tooling, always drawn as a parallel to
+  the equivalent Kotlin concept.
+
+url: "https://leonardobai12.github.io"
+baseurl: "/CSharpForKotlinDevelopers"
+
+lang: en
+timezone: America/Sao_Paulo
+
+# -------------------------
+# Just-the-Docs settings
+# -------------------------
+color_scheme: dark
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "GitHub":
+    - "https://github.com/LeonardoBai12/CSharpForKotlinDevelopers"
+
+# -------------------------
+# Jekyll build settings
+# -------------------------
+permalink: pretty
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - root.md
+  - add_jtd_frontmatter.py
+  - node_modules
+  - vendor
+  - .bundle
+  - .sass-cache
+  - .jekyll-cache
+
+# Markdown processor
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+# -------------------------
+# Plugins
+# -------------------------
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag

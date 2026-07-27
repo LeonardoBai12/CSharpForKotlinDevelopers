@@ -1,0 +1,15 @@
+---
+layout: default
+title: "C# Foundations"
+parent: "Part I — C# Language & Data Structures"
+nav_order: 1
+has_children: true
+---
+
+*[← Back to Part](../)*
+
+## Contents
+
+1. [Language Basics](./01-language-basics/)
+2. [Variables & Operators](./02-variables-operators/)
+3. [Control Flow & Style](./03-control-flow-style/)
